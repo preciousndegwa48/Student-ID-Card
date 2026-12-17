@@ -1,7 +1,8 @@
-// Student ID Card + QR - Glorious Kids Education Centre
-// Built by Precious Ndegwa - Fancy Green + Photo + Year 2027
+// Student ID Card + QR - Glorious Kids - FIXED VERSION
+// Built by Precious Ndegwa - Year 2027 + Photo + Fancy Green
 
-let students = JSON.parse(localStorage.getItem("glorious_students") || "[]");
+let students = [];
+try { students = JSON.parse(localStorage.getItem("glorious_students") || "[]"); } catch(e) { students = []; }
 let currentStudent = null;
 let currentPhoto = "";
 
@@ -15,8 +16,11 @@ function previewPhoto(event) {
   };
   reader.readAsDataURL(file);
 }
+// Make it global so HTML onchange works
+window.previewPhoto = previewPhoto;
 
 function generateCard() {
+  alert("Button clicked! Generating...");
   let name = document.getElementById("sName").value.trim();
   let className = document.getElementById("sClass").value.trim();
   let adm = document.getElementById("sAdm").value.trim();
@@ -84,9 +88,9 @@ function saveStudent() {
     return;
   }
   students.push(currentStudent);
-  localStorage.setItem("glorious_students", JSON.stringify(students));
+  try { localStorage.setItem("glorious_students", JSON.stringify(students)); } catch(e) {}
   showSaved();
-  alert("Saved! " + currentStudent.name + " added to student list.");
+  alert("Saved! " + currentStudent.name + " added.");
 }
 
 function showSaved() {
@@ -113,6 +117,7 @@ function loadStudent(i) {
   if (currentPhoto) document.getElementById("photoPreview").innerHTML = `<img src="${currentPhoto}" style="width:80px; height:100px; object-fit:cover; border-radius:10px; border:2px solid #16a34a;">`;
   generateCard();
 }
+window.loadStudent = loadStudent;
 
 function clearAll() {
   if (confirm("Delete ALL saved students?")) {
@@ -121,5 +126,18 @@ function clearAll() {
     showSaved();
   }
 }
+window.clearAll = clearAll;
 
-showSaved();
+// CONNECT BUTTONS WHEN PAGE LOADS - This fixes A
+document.addEventListener("DOMContentLoaded", function() {
+  console.log("ID Card JS loaded OK");
+  let genBtn = document.getElementById("generateBtn");
+  if (genBtn) genBtn.addEventListener("click", generateCard);
+  let printBtn = document.getElementById("printBtn");
+  if (printBtn) printBtn.addEventListener("click", function(){ window.print(); });
+  let saveBtn = document.getElementById("saveBtn");
+  if (saveBtn) saveBtn.addEventListener("click", saveStudent);
+  let clearBtn = document.querySelector(".danger");
+  if (clearBtn) clearBtn.addEventListener("click", clearAll);
+  showSaved();
+});
