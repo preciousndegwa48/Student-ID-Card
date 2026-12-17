@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student ID Card + QR - Glorious Kids</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🪪 Student ID Card Generator</h1>
+    <p>Glorious Kids Education Centre • Saika, Nairobi</p>
+    <p style="font-style:italic;">"Springs of Excellence"</p>
+  </div>
+
+  <div class="card no-print">
+    <h2>Enter Student Details</h2>
+    <label>Full Name</label>
+    <input id="sName" type="text" placeholder="e.g Kamau Mwangi">
+    <label>Class</label>
+    <input id="sClass" type="text" placeholder="e.g Grade 5">
+    <label>Admission Number</label>
+    <input id="sAdm" type="text" placeholder="e.g ADM 001">
+    <label>Parent Phone</label>
+    <input id="sPhone" type="tel" placeholder="e.g 0722000001">
+    <label>Year</label>
+    <select id="sYear">
+      <option value="2027" selected>2027</option>
+      <option value="2026">2026</option>
+      <option value="2028">2028</option>
+    </select>
+    <label>Student Photo</label>
+    <input id="sPhoto" type="file" accept="image/*" onchange="previewPhoto(event)">
+    <div id="photoPreview" style="text-align:center; margin-top:8px;"></div>
+    <button onclick="generateCard()">Generate ID Card + QR</button>
+  </div>
+
+  <div id="idCard" style="display:none;"></div>
+  <button id="printBtn" onclick="window.print()" style="display:none; background:#16a34a;">🖨️ Print Card</button>
+  <button id="saveBtn" onclick="saveStudent()" style="display:none; background:#0ea5e9;">💾 Save Student To List</button>
+
+  <div class="card no-print">
+    <h2>Saved Students</h2>
+    <div id="savedList"></div>
+    <button class="danger" onclick="clearAll()">Clear All Saved Students</button>
+  </div>
+
+  <p class="footer no-print">EduLedger ID Cards © 2027 • Glorious Kids Education Centre</p>
+  </didivivcript src="script.js"></script>
+</body>
+</html>
