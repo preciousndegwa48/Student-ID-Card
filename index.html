@@ -6,31 +6,103 @@
 <title>Student ID Card + QR - Glorious Kids</title>
 <style>
 * { box-sizing: border-box; }
-body { font-family: Arial, sans-serif; background: #f0fdf4; margin:0; padding:15px; color:#111; }
-.container { max-width: 560px; margin:auto; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; margin:0; padding:15px; color:#111; }
+.container { max-width: 580px; margin:auto; }
 .header { text-align:center; margin-bottom:15px; }
-.header h1 { color:#16a34a; margin:0; font-size:24px; }
-.card { background:white; padding:18px; border-radius:14px; margin-bottom:15px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.header h1 { color:#15803d; margin:0; font-size:24px; }
+.card { background:white; padding:18px; border-radius:16px; margin-bottom:15px; box-shadow:0 4px 16px rgba(0,0,0,0.08); }
 label { font-size:13px; font-weight:bold; display:block; margin-top:10px; }
-input, select { width:100%; padding:12px; margin-top:5px; border-radius:8px; border:1px solid #d1d5db; font-size:15px; }
-button { background:#16a34a; color:white; padding:14px; width:100%; border:none; border-radius:10px; font-weight:bold; font-size:16px; margin-top:15px; cursor:pointer; }
-.danger { background:#ef4444; }
-.id-card { background:#fff; border-radius:18px; overflow:hidden; border:2px solid #16a34a; margin-bottom:12px; box-shadow:0 4px 14px rgba(0,0,0,0.1); }
-.id-top { background:#16a34a; color:white; padding:14px; text-align:center; border-bottom-left-radius:28px; border-bottom-right-radius:28px; }
-.id-top h3 { margin:0; font-size:17px; }
-.id-top p { margin:3px 0 0 0; font-size:12px; }
-.id-body { display:flex; gap:12px; padding:14px; align-items:flex-start; }
-.id-photo-wrap { text-align:center; width:92px; flex-shrink:0; }
-.id-photo { width:88px; height:108px; object-fit:cover; border-radius:10px; border:2px solid #16a34a; }
-.id-photo-placeholder { width:88px; height:108px; border-radius:10px; border:2px dashed #16a34a; background:#f0fdf4; display:flex; align-items:center; justify-content:center; font-size:30px; }
-.id-details { flex:1; font-size:14px; line-height:1.85; }
-.id-right { text-align:center; width:118px; flex-shrink:0; }
-.id-badge { background:#facc15; color:#14532d; font-weight:bold; font-size:11px; padding:6px; border-radius:8px; margin-bottom:8px; border:1px solid #eab308; }
-.id-qr-box { background:#f0fdf4; border:2px solid #16a34a; border-radius:10px; padding:6px; }
-.id-qr-box img { width:100px; height:100px; display:block; margin:auto; }
-.id-qr-box small { font-size:10px; font-weight:bold; color:#166534; }
-.id-footer { background:#f0fdf4; text-align:center; font-size:11px; color:#555; padding:10px; line-height:1.5; border-top:1px dashed #16a34a; }
-.saved-item { background:#f9fafb; padding:12px; border-radius:8px; margin-top:8px; font-size:14px; display:flex; justify-content:space-between; align-items:center; }
+input, select { width:100%; padding:12px; margin-top:5px; border-radius:10px; border:1.5px solid #d1d5db; font-size:15px; }
+button { background:#16a34a; color:white; padding:14px; width:100%; border:none; border-radius:12px; font-weight:bold; font-size:16px; margin-top:15px; cursor:pointer; box-shadow:0 3px 8px rgba(22,163,74,0.35); }
+.danger { background:#ef4444; box-shadow:none; }
+
+/* ===== BEAUTIFUL DECORATED CARD ===== */
+.id-card {
+  background: #fffdf5;
+  /* Decorated background - subtle pattern */
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(22,163,74,0.08) 0 18px, transparent 19px),
+    radial-gradient(circle at 90% 30%, rgba(250,204,21,0.18) 0 14px, transparent 15px),
+    radial-gradient(circle at 20% 85%, rgba(250,204,21,0.14) 0 12px, transparent 13px),
+    radial-gradient(circle at 85% 85%, rgba(22,163,74,0.07) 0 20px, transparent 21px);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.20);
+  border: 3px solid #16a34a;
+  margin-bottom: 14px;
+  position: relative;
+}
+/* Decorative emojis floating - very light */
+.id-card::before {
+  content: "📚 ⭐ ✏️ 📖 🌟 🎓 📚 ⭐";
+  position: absolute;
+  top: 68px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.18;
+  letter-spacing: 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+.id-top {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 55%, #14532d 100%);
+  color: white;
+  padding: 20px 16px 26px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Decorative circles in header */
+.id-top::before {
+  content: "";
+  position: absolute;
+  width: 110px; height: 110px;
+  background: rgba(255,255,255,0.14);
+  border-radius: 50%;
+  top: -50px; left: -20px;
+}
+.id-top::after {
+  content: "";
+  position: absolute;
+  width: 90px; height: 90px;
+  background: rgba(250,204,21,0.28);
+  border-radius: 50%;
+  bottom: -40px; right: -10px;
+}
+.id-top h3 { margin:0; font-size:19px; letter-spacing:1px; font-weight:900; position:relative; z-index:1; text-shadow:0 1px 3px rgba(0,0,0,0.25); }
+.id-top p { margin:4px 0 0 0; font-size:12px; opacity:0.95; position:relative; z-index:1; }
+.id-top .motto { font-style: italic; font-size:13px; font-weight:600; color:#fde047; }
+.id-body { display:flex; gap:14px; padding:22px 16px 16px 16px; align-items:flex-start; position:relative; z-index:1; }
+.id-photo-wrap { text-align:center; width:100px; flex-shrink:0; }
+.id-photo { width:96px; height:118px; object-fit:cover; border-radius:14px; border:3px solid #16a34a; box-shadow:0 4px 12px rgba(0,0,0,0.18); background:white; }
+.id-photo-placeholder { width:96px; height:118px; border-radius:14px; border:3px dashed #16a34a; background:#fff; display:flex; align-items:center; justify-content:center; font-size:34px; }
+.id-photo-wrap small { display:block; font-size:9px; font-weight:800; letter-spacing:1.5px; color:#15803d; margin-top:6px; }
+.id-details { flex:1; font-size:14.5px; line-height:1.95; padding-top:2px; }
+.id-details b { font-size:16px; color:#14532d; }
+.id-details .label { color:#15803d; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; }
+.id-right { text-align:center; width:128px; flex-shrink:0; }
+.id-badge {
+  background: linear-gradient(135deg, #fde047, #facc15);
+  color: #14532d;
+  font-weight: 900;
+  font-size: 11px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(250,204,21,0.55);
+  border: 1px solid #eab308;
+  letter-spacing:0.5px;
+}
+.id-qr-box { background:white; border:2.5px solid #16a34a; border-radius:14px; padding:8px 6px 6px 6px; box-shadow:0 3px 10px rgba(22,163,74,0.18); }
+.id-qr-box img { width:104px; height:104px; display:block; margin:auto; }
+.id-qr-box small { font-size:10px; font-weight:900; color:#166534; letter-spacing:0.5px; }
+.id-footer { background:#14532d; color:white; text-align:center; font-size:11.5px; padding:12px; line-height:1.6; position:relative; z-index:1; }
+.id-footer b { color:#fde047; }
+.id-decor-line { height:5px; background: linear-gradient(90deg, #16a34a, #facc15, #16a34a); }
+.saved-item { background:#f9fafb; padding:12px; border-radius:10px; margin-top:8px; font-size:14px; display:flex; justify-content:space-between; align-items:center; }
 .footer { text-align:center; font-size:12px; color:#6b7280; margin-top:20px; }
 @media print { body { background:white; padding:0; } .no-print { display:none !important; } #printBtn, #saveBtn { display:none !important; } }
 </style>
@@ -46,13 +118,13 @@ button { background:#16a34a; color:white; padding:14px; width:100%; border:none;
   <div class="card no-print">
     <h2>Enter Student Details</h2>
     <label>Full Name</label>
-    <input id="sName" type="text" placeholder="e.g Kamau Mwangi">
+    <input id="sName" type="text" placeholder="e.g Precious Ndegwa">
     <label>Class</label>
-    <input id="sClass" type="text" placeholder="e.g Grade 5">
+    <input id="sClass" type="text" placeholder="e.g Grade 4">
     <label>Admission Number</label>
     <input id="sAdm" type="text" placeholder="e.g ADM 001">
     <label>Parent Phone</label>
-    <input id="sPhone" type="tel" placeholder="e.g 0722000001">
+    <input id="sPhone" type="tel" placeholder="e.g 0742629031">
     <label>Year</label>
     <select id="sYear"><option value="2027" selected>2027</option><option value="2026">2026</option><option value="2028">2028</option></select>
     <label>Student Photo</label>
@@ -78,18 +150,16 @@ let students = [];
 try { students = JSON.parse(localStorage.getItem("glorious_students") || "[]"); } catch(e) { students = []; }
 let currentStudent = null;
 let currentPhoto = "";
-
 document.getElementById("sPhoto").addEventListener("change", function(e){
   let file = e.target.files[0];
   if(!file) return;
   let reader = new FileReader();
   reader.onload = function(ev){
     currentPhoto = ev.target.result;
-    document.getElementById("photoPreview").innerHTML = '<img src="'+currentPhoto+'" style="width:80px;height:100px;object-fit:cover;border-radius:10px;border:2px solid #16a34a;"><br><small>Photo ready</small>';
+    document.getElementById("photoPreview").innerHTML = '<img src="'+currentPhoto+'" style="width:80px;height:100px;object-fit:cover;border-radius:12px;border:3px solid #16a34a;"><br><small>Photo ready ✓</small>';
   };
   reader.readAsDataURL(file);
 });
-
 document.getElementById("generateBtn").addEventListener("click", function(){
   let name = document.getElementById("sName").value.trim();
   let className = document.getElementById("sClass").value.trim();
@@ -99,35 +169,31 @@ document.getElementById("generateBtn").addEventListener("click", function(){
   if(!name || !className || !adm){ alert("Please fill Name, Class and Admission Number."); return; }
   let qrData = "GLORIOUS|" + name + "|" + adm + "|" + className + "|" + phone + "|" + year;
   currentStudent = { name: name, className: className, adm: adm, phone: phone, year: year, qrData: qrData, photo: currentPhoto };
-  let qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(qrData);
+  let qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(qrData);
   let photoHtml = currentPhoto ? '<img src="'+currentPhoto+'" class="id-photo">' : '<div class="id-photo-placeholder">👦</div>';
   document.getElementById("idCard").style.display = "block";
   document.getElementById("idCard").innerHTML =
-    '<div class="id-card"><div class="id-top"><h3>GLORIOUS KIDS EDUCATION CENTRE</h3><p>Saika, Nairobi</p><p><i>"Springs of Excellence"</i></p></div>' +
+    '<div class="id-card"><div class="id-top"><h3>GLORIOUS KIDS EDUCATION CENTRE</h3><p>Saika, Nairobi</p><p class="motto">"Springs of Excellence"</p></div>' +
+    '<div class="id-decor-line"></div>' +
     '<div class="id-body"><div class="id-photo-wrap">' + photoHtml + '<small>STUDENT PHOTO</small></div>' +
-    '<div class="id-details"><b>' + name + '</b><br>Class: ' + className + '<br>Adm No: ' + adm + '<br>Parent: ' + (phone || "Not provided") + '<br>Year: ' + year + '</div>' +
+    '<div class="id-details"><span class="label">Name</span><br><b>' + name + '</b><br><span class="label">Class</span><br>' + className + '<br><span class="label">Adm No</span><br>' + adm + '<br><span class="label">Parent</span><br>' + (phone || "Not provided") + '<br><span class="label">Year</span><br>' + year + '</div>' +
     '<div class="id-right"><div class="id-badge">STUDENT<br>ID CARD<br>YEAR ' + year + '</div><div class="id-qr-box"><img src="' + qrUrl + '"><small>SCAN FOR<br>ATTENDANCE</small></div></div></div>' +
     '<div class="id-footer">If found, please return to Glorious Kids Education Centre, Saika.<br>This card is for Attendance + Identification. Do not lose it.<br><b>EduLedger by Precious Ndegwa</b></div></div>';
   document.getElementById("printBtn").style.display = "block";
   document.getElementById("saveBtn").style.display = "block";
   document.getElementById("idCard").scrollIntoView({behavior:"smooth"});
 });
-
 document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
-
 document.getElementById("saveBtn").addEventListener("click", function(){
   if(!currentStudent) return;
   if(students.find(function(s){ return s.adm === currentStudent.adm; })){ alert("Already saved."); return; }
   students.push(currentStudent);
   try{ localStorage.setItem("glorious_students", JSON.stringify(students)); }catch(e){}
-  showSaved();
-  alert("Saved! " + currentStudent.name);
+  showSaved(); alert("Saved! " + currentStudent.name);
 });
-
 document.getElementById("clearBtn").addEventListener("click", function(){
   if(confirm("Delete ALL saved students?")){ students=[]; localStorage.removeItem("glorious_students"); showSaved(); }
 });
-
 function showSaved(){
   if(students.length===0){ document.getElementById("savedList").innerHTML="<p>No students saved yet.</p>"; return; }
   let html = "";
